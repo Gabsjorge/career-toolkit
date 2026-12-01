@@ -1,0 +1,11 @@
+{
+  "name": "career-toolkit-local",
+  "owner": { "name": "Gabsjorge" },
+  "plugins": [
+    {
+      "name": "career-toolkit",
+      "source": "./",
+      "description": "Keep a CV and Evidence current, tailor Applications to Offers, plan study."
+    }
+  ]
+}
