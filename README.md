@@ -34,11 +34,30 @@ Terms such as Offer, Evidence and Fit table are defined in [CONTEXT.md](CONTEXT.
 
 Once:
 
-1. Clone the repo and start Claude Code with the plugin loaded, from the repo root:
+1. Clone the repo, then load the plugin in Claude Code. Pick one of the two ways below.
    ```
    git clone git@github.com:Gabsjorge/career-toolkit.git && cd career-toolkit
+   ```
+
+   **A. Install it (terminal CLI and VS Code chat panel).** The repo ships a local marketplace, [.claude-plugin/marketplace.json](.claude-plugin/marketplace.json). Install once and the plugin loads in every session.
+
+   1. In a terminal (the VS Code integrated terminal works), run from anywhere, using the absolute path to your clone:
+      ```
+      claude plugin marketplace add /absolute/path/to/career-toolkit
+      claude plugin install career-toolkit@career-toolkit-local
+      ```
+      Use these commands rather than `/plugin`: the VS Code extension does not offer `/plugin`, but the installed plugin is stored in your user settings and shared by the CLI and the extension.
+   2. **Terminal CLI:** start `claude` in any folder.
+      **VS Code chat panel:** run "Developer: Reload Window" from the command palette, then open a new chat.
+   3. Check it: type `/career-toolkit` and the four skills should appear. The `career-coach` agent is loaded too.
+
+   Because the marketplace points at your clone, `git pull` plus a reload (or a new `claude` session) picks up changes. To remove it: `claude plugin uninstall career-toolkit@career-toolkit-local`.
+
+   **B. Load it for one session only (terminal CLI).** From the repo root, or with an absolute path from anywhere:
+   ```
    claude --plugin-dir .
    ```
+   This applies only to that session. The VS Code chat panel cannot take this flag, so use way A there.
 2. Create your config outside the repo, from `templates/config.example.json`, at `~/.config/career-toolkit/config.json` (or point `CAREER_TOOLKIT_CONFIG` at another file). Fields: `career_folder` (your private folder), `machine` (`personal` or `client`), `refresh_enabled`, `languages`. Check it:
    ```
    python3 scripts/pipeline.py config-check
